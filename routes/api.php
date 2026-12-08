@@ -115,5 +115,7 @@ Route::prefix('v1')->group(function (): void {
         Route::delete('/comments/{commentId}', [CommentController::class, 'destroy']);
         Route::put('/comments/{commentId}/like', [CommentController::class, 'like']);
         Route::delete('/comments/{commentId}/like', [CommentController::class, 'unlike']);
+        Route::get('/me/posts', [PostController::class, 'myPosts']);
+        Route::get('/users/{username}/posts', [PostController::class, 'userPosts']);
     });
 });
